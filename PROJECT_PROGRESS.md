@@ -24,7 +24,7 @@
 
 1. 源码与文档的唯一维护位置为 `E:\移动应用`，工程与构建产物不放入 C 盘。
 2. hvigor 5.17.6 不接受中文工程路径；命令行构建前将 ETS、资源、`AppScope` 与文档同步到 `E:\ArkSurvival`，再执行 clean build。
-3. 工程已于 2026-12-03 初始化 Git 仓库并推送至 `https://github.com/gg424/effective-telegram.git`，主分支 `main`；初始提交 `a42e468`，文档提交 `3dbf961`。构建产物、依赖、签名材料和本地报告模板不纳入仓库。
+3. 工程已于 2026-12-03 初始化 Git 仓库并推送至 `https://github.com/gg424/effective-telegram.git`，主分支 `main`；主要提交包括 `a42e468`（应用源码）、`3dbf961`（SRS）、`b3b97df`（首版演示与截图）、`49644b4`/`a8b312a`（个人作业信息）、`404a37d`（可复现测试工程）、`d31d484`（2 分 43 秒详细演示）。构建产物、依赖、签名材料和未填写的报告模板不纳入仓库，完成后的个人报告已纳入仓库。
 4. 阶段六开始前读取了 `PROJECT_PROGRESS.md`、`CHANGELOG.md` 与现有源码；`AGENTS.md`、`ARCHITECTURE.md` 仍不存在，未擅自创建。
 5. 阶段一 ETS、文档、`app.json5` 与旧 HAP 保存在 `E:\ArkSurvival\backup\pre-restart-20261203`。
 6. 阶段六所有文件均位于 `E:\移动应用` 或 `E:\ArkSurvival`，没有写入 C 盘。
@@ -238,17 +238,18 @@ entry/src/main/ets/
 8. 紧急模式只改变功耗/生产/消耗/环境倍率，尚未改变事件阈值。
 9. 数据库与 Preferences 是两个存储，重置时先提交数据库再保存设置，跨存储操作不是原子事务。
 10. 0.6.0 签名使用 OpenHarmony 默认发布证书，华为商用设备或模拟器可能不信任；真机安装建议使用 DevEco Studio 自动签名。
-11. `AGENTS.md` 与 `ARCHITECTURE.md` 仍不存在；Git 仓库已初始化并推送，但构建产物、签名材料、依赖和个人报告模板未纳入仓库。
+11. `AGENTS.md` 与 `ARCHITECTURE.md` 仍不存在；构建产物、签名材料、依赖和未填写的报告模板未纳入仓库，完成后的个人报告已纳入仓库。
 12. 中文源码路径与 ASCII 构建镜像仍需手动同步。
 
 ## 十、当前状态
 
-阶段六功能已完成。0.6.0 签名 HAP 已在华为 HarmonyOS 模拟器安装运行；运行截图、实际运行演示录像和《软件需求说明书》已加入仓库。本项目为个人作业，成员表已填写，交付材料已齐备。
+阶段六功能已完成。0.6.0 签名 HAP 已在华为 HarmonyOS 模拟器安装运行；运行截图、2 分 43 秒实际运行演示录像、详细个人报告和《软件需求说明书》已加入仓库。本项目为个人作业，成员表已填写，交付材料已齐备。
 
 ## 十一、交付材料
 
 - 《软件需求说明书》：`docs/SOFTWARE_REQUIREMENTS_SPECIFICATION.md`
-- 实际运行演示：`docs/demo.mp4`（约 73 秒，设备端逐帧采集）
+- 实际运行演示：`docs/demo.mp4`（2 分 43 秒，设备端逐帧采集，含规则创建、演练、灾害处置与重启恢复）
+- 期末个人报告：`移动应用开发基础_期末大作业个人报告_姜超.docx`（Word，25 页，含架构图、流程图、核心代码、测试记录与运行截图）
 - 运行截图：`docs/screenshot-dashboard.jpeg`、`screenshot-devices.jpeg`、`screenshot-events.jpeg`、`screenshot-statistics.jpeg`、`screenshot-diagnostics.jpeg`
 - 可复现测试工程：`tests/stage6-test`
 - GitHub 仓库：https://github.com/gg424/effective-telegram
