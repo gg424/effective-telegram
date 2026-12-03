@@ -13,6 +13,12 @@
 - 构建工具：hvigor 5.17.6
 - 当前阶段：阶段六「全系统集成与测试」已完成，等待最终确认
 
+## 软件需求说明书
+
+完整的功能模块、整体架构、成员分工、模块接口、数据结构和存储方式见：
+
+- [《软件需求说明书》](docs/SOFTWARE_REQUIREMENTS_SPECIFICATION.md)
+
 ## 功能模块
 
 1. 基地总览：生存指数、风险等级、设备在线数、资源状态、事件与诊断入口。
@@ -116,6 +122,14 @@ STAGE6_TESTS_PASSED scenarios=24 checks=134
 - [项目进度](PROJECT_PROGRESS.md)
 - [变更日志](CHANGELOG.md)
 - [阶段六测试计划](TEST_PLAN.md)
+- [软件需求说明书](docs/SOFTWARE_REQUIREMENTS_SPECIFICATION.md)
+
+## GitHub 协作
+
+- 主分支：`main`
+- Commit 说明需描述实际修改内容，不以“更新”“修改”等空泛描述代替。
+- 当前仓库可见提交记录中的开发者账号为 `gg424`。
+- 如为多人小组，每位成员应使用本人 GitHub 账号提交自己实际编写的代码；成员姓名、学号、账号和分工需在《软件需求说明书》中按实际情况补充，不能用同一账号代替全组提交。
 
 ## 仓库说明
 
