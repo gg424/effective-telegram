@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## [Unreleased] - 2026-12-03
+
+交付材料与文档补全：新增《软件需求说明书》、实际运行截图和运行演示录像，补充 GitHub 协作、仓库说明与模拟器验证记录。
+
+### Added
+
+- 新增 `docs/SOFTWARE_REQUIREMENTS_SPECIFICATION.md`：功能模块、整体架构、成员分工、模块接口、核心数据结构和 RDB/Preferences 存储方式。
+- 新增 `docs/demo.mp4`：华为 HarmonyOS 模拟器实际运行演示，约 73 秒，设备端逐帧采集后编码为 H.264。
+- 新增 `docs/screenshot-devices.jpeg`、`screenshot-events.jpeg`、`screenshot-statistics.jpeg`、`screenshot-diagnostics.jpeg`。
+- 新增 `tests/stage6-test` 可复现测试工程及运行说明。
+- README 增加运行截图、运行演示、软件需求说明书、GitHub 协作和仓库说明。
+
+### Verified
+
+- 华为 HarmonyOS 模拟器（HDC `127.0.0.1:5555`）安装并启动 0.6.0 签名 HAP。
+- 演示中完成设备启停、环境预设、资源补给、事件中心、自动化规则启停、数据统计、诊断与日志、仿真速度保存。
+- 结束应用进程并重启后，我的基地仍显示 `仿真 x2.0`，验证 Preferences 设置持久化。
+- GitHub 仓库 `main` 已推送初始提交和文档提交。
+
+### Known Issues
+
+- 小组成员姓名、学号、GitHub 账号和各自真实提交记录仍需按实际情况补充；当前远程提交仅显示 `gg424`。
+- 演示录像为设备端逐帧采集合成（约 9–10 fps），不是系统级高帧率录屏。
+- 《软件需求说明书》按当前实现整理，编写日期为 2026-12-03。
+
 ## [0.6.0] - 2026-12-03
 
 阶段六：全系统集成与测试。审计 13 项完整性/稳定性要求，修复重复规则、重复演练、监听器异常与页面销毁竞态，完成 A–E 分类测试和阶段三至五回归。
@@ -42,14 +67,14 @@
 
 ### Known Issues
 
-- 未在真机或模拟器运行 UI、HarmonyOS RDB/Preferences、前后台调度和页面切换；`hdc list targets` 返回 `[Empty]`。
+- 阶段六完成时未在真机或模拟器运行 UI、HarmonyOS RDB/Preferences、前后台调度和页面切换；后续已在华为模拟器完成安装与冒烟验证，见 Unreleased。
 - 测试使用 Node SQLite 适配器执行实际 SQL，不等同于 HarmonyOS 运行时数据库验证。
 - 页面切换/销毁、UI 表单边界和长时间内存稳定性标记为待人工验证。
 - 灾害目前由事件页手动触发，仿真不会随机生成新灾害。
 - 数据统计页七日趋势仍是展示用模拟曲线；生存指数已实时实算。
 - 设备历史、环境/资源/能耗历史与操作日志暂无容量或时间淘汰策略。
 - 0.6.0 签名使用 OpenHarmony 默认发布证书，华为商用设备或模拟器可能不信任；真机安装建议使用 DevEco Studio 自动签名。
-- `AGENTS.md`、`ARCHITECTURE.md` 不存在；工程不是 Git 仓库。
+- 阶段六完成时 `AGENTS.md`、`ARCHITECTURE.md` 不存在，工程不是 Git 仓库；后续已初始化并推送至 GitHub，见 Unreleased。
 - 中文源码路径仍需同步到 E 盘 ASCII 镜像构建。
 
 ## [0.5.0] - 2026-12-03

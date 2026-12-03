@@ -31,6 +31,22 @@
 8. 我的基地：基地设置、运行模式、仿真速度、通知开关、数据重置。
 9. 诊断与日志：动态生存评估、风险原因、智能诊断、设备历史、仿真日志与操作记录。
 
+## 运行截图
+
+| 设备中心 | 事件中心 |
+| --- | --- |
+| ![设备中心](docs/screenshot-devices.jpeg) | ![事件中心](docs/screenshot-events.jpeg) |
+| **数据统计** | **诊断与日志** |
+| ![数据统计](docs/screenshot-statistics.jpeg) | ![诊断与日志](docs/screenshot-diagnostics.jpeg) |
+
+## 运行演示
+
+实际在 HarmonyOS 模拟器上运行的屏幕录像（设备端逐帧采集，约 73 秒）：
+
+- [观看运行演示（MP4，约 2.6 MB）](docs/demo.mp4)
+
+录像包含基地总览、设备启停、环境预设、资源补给、事件中心、自动化规则、数据统计、诊断与日志、仿真速度保存，以及结束进程重启后仿真速度仍保持 `x2.0`。
+
 ## 核心技术
 
 - 统一 `MockService` 数据服务：页面不直接访问数据库，通过订阅快照获取状态。
@@ -59,7 +75,7 @@ entry/src/main/ets/
 ├── entryability/                 应用入口
 └── entrybackupability/           备份扩展
 tests/stage6-test/                阶段三至六 Node SQLite 测试工程
-docs/                             预览截图
+docs/                             运行截图、软件需求说明书与运行演示
 PROJECT_PROGRESS.md               阶段进度与架构说明
 CHANGELOG.md                      版本变更记录
 TEST_PLAN.md                      阶段六 A–E 测试计划

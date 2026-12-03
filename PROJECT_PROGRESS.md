@@ -24,7 +24,7 @@
 
 1. 源码与文档的唯一维护位置为 `E:\移动应用`，工程与构建产物不放入 C 盘。
 2. hvigor 5.17.6 不接受中文工程路径；命令行构建前将 ETS、资源、`AppScope` 与文档同步到 `E:\ArkSurvival`，再执行 clean build。
-3. 当前目录不是 Git 仓库，`git status --short` 返回 `fatal: not a git repository`；没有 Git 提交或历史记录。
+3. 工程已于 2026-12-03 初始化 Git 仓库并推送至 `https://github.com/gg424/effective-telegram.git`，主分支 `main`；初始提交 `a42e468`，文档提交 `3dbf961`。构建产物、依赖、签名材料和本地报告模板不纳入仓库。
 4. 阶段六开始前读取了 `PROJECT_PROGRESS.md`、`CHANGELOG.md` 与现有源码；`AGENTS.md`、`ARCHITECTURE.md` 仍不存在，未擅自创建。
 5. 阶段一 ETS、文档、`app.json5` 与旧 HAP 保存在 `E:\ArkSurvival\backup\pre-restart-20261203`。
 6. 阶段六所有文件均位于 `E:\移动应用` 或 `E:\ArkSurvival`，没有写入 C 盘。
@@ -228,7 +228,7 @@ entry/src/main/ets/
 
 ## 九、当前遗留问题
 
-1. UI、HarmonyOS RDB/Preferences、灾害操作与前后台调度尚未在真机或模拟器验收；`hdc list targets` 返回 `[Empty]`。
+1. 已在华为 HarmonyOS 模拟器（HDC `127.0.0.1:5555`）安装并启动 0.6.0 签名 HAP，完成设备启停、环境预设、资源补给、事件中心、规则启停、统计/诊断、设置保存与重启恢复的冒烟验证；长时间运行稳定性仍需观察。
 2. Node SQLite 测试验证 SQL 与业务逻辑，不能替代 HarmonyOS RDB 运行时验证。
 3. 灾害目前由事件页手动触发；仿真周期不会随机生成新的灾害事件。
 4. 数据统计页七日趋势仍是展示用模拟曲线，不是历史表聚合结果；生存指数已实时实算。
@@ -238,9 +238,17 @@ entry/src/main/ets/
 8. 紧急模式只改变功耗/生产/消耗/环境倍率，尚未改变事件阈值。
 9. 数据库与 Preferences 是两个存储，重置时先提交数据库再保存设置，跨存储操作不是原子事务。
 10. 0.6.0 签名使用 OpenHarmony 默认发布证书，华为商用设备或模拟器可能不信任；真机安装建议使用 DevEco Studio 自动签名。
-11. `AGENTS.md` 与 `ARCHITECTURE.md` 仍不存在；工程不是 Git 仓库，无提交历史与回滚能力。
+11. `AGENTS.md` 与 `ARCHITECTURE.md` 仍不存在；Git 仓库已初始化并推送，但构建产物、签名材料、依赖和个人报告模板未纳入仓库。
 12. 中文源码路径与 ASCII 构建镜像仍需手动同步。
 
 ## 十、当前状态
 
-阶段六已完成并停止，等待用户确认。未收到新指令前，不进入后续开发，不继续签名、安装或扩展业务逻辑。
+阶段六功能已完成。0.6.0 签名 HAP 已在华为 HarmonyOS 模拟器安装运行；运行截图、实际运行演示录像和《软件需求说明书》已加入仓库。当前等待用户确认交付材料以及小组成员/账号信息。
+
+## 十一、交付材料
+
+- 《软件需求说明书》：`docs/SOFTWARE_REQUIREMENTS_SPECIFICATION.md`
+- 实际运行演示：`docs/demo.mp4`（约 73 秒，设备端逐帧采集）
+- 运行截图：`docs/screenshot-dashboard.jpeg`、`screenshot-devices.jpeg`、`screenshot-events.jpeg`、`screenshot-statistics.jpeg`、`screenshot-diagnostics.jpeg`
+- 可复现测试工程：`tests/stage6-test`
+- GitHub 仓库：https://github.com/gg424/effective-telegram
