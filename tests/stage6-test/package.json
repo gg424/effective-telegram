@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node scripts/install-stubs.js && tsc -p tsconfig.json",
     "test": "npm run build && node --no-warnings dist/stage6.test.js",
     "test:all": "npm run build && node --no-warnings dist/stage3.test.js && node --no-warnings dist/stage4.test.js && node --no-warnings dist/stage5.test.js && node --no-warnings dist/stage6.test.js"
   },

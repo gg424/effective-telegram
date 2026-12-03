@@ -9,9 +9,11 @@
 - `src/stage4.test.ts`：核心业务逻辑回归。
 - `src/stage5.test.ts`：灾害、生存指数、诊断与设备历史回归。
 - `src/stage6.test.ts`：阶段六 A–E 集成测试。
+- `stubs/`：测试用的最小 `@kit.AbilityKit`、`@kit.ArkData`、`@kit.PerformanceAnalysisKit` 包。
+- `scripts/install-stubs.js`：构建前把 `stubs/` 复制到 `node_modules`，使 TypeScript 与 Node 能解析 `@kit.*` 导入。
 - `package.json` / `tsconfig.json`：Node + TypeScript 测试配置。
 
-`src/` 中的业务代码是从应用 `entry/src/main/ets` 复制并改为 `.ts` 的测试副本，便于在 Node 中直接编译运行；应用实际源码仍以 `entry/src/main/ets` 为准。
+`src/` 中的业务代码是从应用 `entry/src/main/ets` 复制并改为 `.ts` 的测试副本，便于在 Node 中直接编译运行；应用实际源码仍以 `entry/src/main/ets` 为准。`stubs/@kit.ArkData` 使用 Node 22 内置 `node:sqlite` 执行真实 SQL、事务与迁移，不是 HarmonyOS RDB 运行时。
 
 ## 运行
 
