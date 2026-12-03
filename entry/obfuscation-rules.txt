@@ -1,0 +1,2 @@
+# Obfuscation rules for ARK SURVIVAL.
+# Enable project-specific rules only before release builds.
